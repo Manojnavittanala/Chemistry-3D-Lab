@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catalyst 3D Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button id="backButton" class="ghost-button" type="button" hidden>Back to Chapters</button>
+        <div class="brand">
+          <span class="brand-mark">C3</span>
+          <strong>Catalyst 3D Lab</strong>
+        </div>
+        <button id="coachJump" class="ghost-button" type="button">AI Coach</button>
+      </header>
+
+      <section id="homeView" class="home-view">
+        <section class="home-hero">
+          <div>
+            <p class="tagline">AI powered chemistry learning</p>
+            <h1>Step inside atoms, bonds, reactions, and quizzes.</h1>
+            <p>
+              Learn chemistry through 3D models, guided chapters, instant checks,
+              and an AI coach that explains each concept in plain language.
+            </p>
+            <button id="startLearning" class="primary-hero" type="button">Start Atomic Structure</button>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <span class="nucleus"></span>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <h1>Explore Chapters</h1>
+          <span id="homeProgressText">0 of 7 completed</span>
+        </div>
+
+        <section class="progress-board" aria-label="Learning progress">
+          <article>
+            <span>Progress</span>
+            <strong id="progressPercent">0%</strong>
+            <div class="progress-track"><i id="progressFill"></i></div>
+          </article>
+          <article>
+            <span>Quiz Score</span>
+            <strong id="homeScore">0</strong>
+          </article>
+          <article>
+            <span>Activity</span>
+            <strong id="activityStatus">Not started</strong>
+          </article>
+        </section>
+
+        <div class="chapter-grid" aria-label="Chemistry chapters">
+          <button class="chapter-card" type="button" data-chapter="matter">
+            <span class="chapter-icon">MN</span>
+            <strong>Matter & Its Nature</strong>
+            <small>Understand the building blocks of everything around us.</small>
+            <em>4 topics</em>
+          </button>
+          <button class="chapter-card featured" type="button" data-chapter="atomic">
+            <span class="chapter-icon">AS</span>
+            <strong>Atomic Structure</strong>
+            <small>Explore how atoms are arranged from the inside out.</small>
+            <em>5 topics</em>
+          </button>
+          <button class="chapter-card" type="button" data-chapter="periodic">
+            <span class="chapter-icon">PT</span>
+            <strong>Periodic Classification</strong>
+            <small>How elements are organized based on their properties.</small>
+            <em>3 topics</em>
+          </button>
+          <button class="chapter-card" type="button" data-chapter="bonding">
+            <span class="chapter-icon">CB</span>
+            <strong>Chemical Bonding</strong>
+            <small>Learn how atoms connect to form molecules and compounds.</small>
+            <em>4 topics</em>
+          </button>
+          <button class="chapter-card" type="button" data-chapter="acids">
+            <span class="chapter-icon">AB</span>
+            <strong>Acids, Bases & Salts</strong>
+            <small>Discover the chemistry of acids, bases, pH, and neutralization.</small>
+            <em>4 topics</em>
+          </button>
+          <button class="chapter-card" type="button" data-chapter="metals">
+            <span class="chapter-icon">NM</span>
+            <strong>Metals & Non-Metals</strong>
+            <small>Compare properties of metals and non-metals.</small>
+            <em>4 topics</em>
+          </button>
+          <button class="chapter-card" type="button" data-chapter="carbon">
+            <span class="chapter-icon">OC</span>
+            <strong>Carbon & Its Compounds</strong>
+            <small>Organic chemistry basics, hydrocarbons, and functional groups.</small>
+            <em>5 topics</em>
+          </button>
+        </div>
+      </section>
+
+      <section id="lessonView" class="lesson-view" hidden>
+        <div class="lesson-grid">
+          <section class="model-stage">
+            <div class="stage-toolbar">
+              <span id="modelMode">Interactive 3D Model</span>
+              <button id="labelToggle" class="tiny-button" type="button">Labels</button>
+              <button id="toggleMotion" class="tiny-button" type="button">Pause</button>
+            </div>
+            <canvas id="moleculeCanvas" aria-label="Interactive 3D chemistry model"></canvas>
+            <div id="modelLabels" class="model-labels" aria-hidden="true"></div>
+            <div class="stage-help">Drag to rotate. Scroll to zoom.</div>
+          </section>
+
+          <section class="lesson-panel">
+            <p id="lessonBadge" class="lesson-badge">Atomic Structure</p>
+            <h1 id="lessonTitle">Bohr's Atomic Model</h1>
+            <p id="lessonIntro">
+              Niels Bohr improved Rutherford's model by introducing fixed energy
+              levels around the nucleus.
+            </p>
+            <div class="lesson-actions">
+              <button id="voiceExplain" class="tiny-button" type="button">Listen</button>
+              <button id="simpleExplain" class="tiny-button" type="button">Explain Simply</button>
+              <span id="lessonProgressPill">0% complete</span>
+            </div>
+
+            <article class="formula-card">
+              <span>Formula</span>
+              <code id="formulaText">Max electrons = 2n^2</code>
+            </article>
+
+            <article class="explain-card">
+              <h2>What You're Seeing in the 3D Model</h2>
+              <div id="lessonPoints" class="point-list"></div>
+            </article>
+
+            <article class="quiz-card">
+              <div class="card-heading">
+                <h2>Quick Check</h2>
+                <span id="scorePill">Score 0</span>
+              </div>
+              <p id="questionText"></p>
+              <div id="answerOptions" class="answer-options"></div>
+              <p id="quizFeedback" aria-live="polite">Choose an answer to get instant feedback.</p>
+              <button id="nextQuestion" class="primary-button" type="button">Try Again</button>
+            </article>
+
+            <article class="activity-card">
+              <div class="card-heading">
+                <h2>Practical Activity</h2>
+                <span id="activityPill">Build</span>
+              </div>
+              <p id="activityPrompt">Drag electrons into shells to match the Bohr model: K = 2, L = 8, M = 3.</p>
+              <div id="electronBank" class="electron-bank" aria-label="Electron bank"></div>
+              <div class="shell-builder" aria-label="Build atom shells">
+                <button class="shell-drop" type="button" data-shell="0"><span>K shell</span><strong>0 / 2</strong></button>
+                <button class="shell-drop" type="button" data-shell="1"><span>L shell</span><strong>0 / 8</strong></button>
+                <button class="shell-drop" type="button" data-shell="2"><span>M shell</span><strong>0 / 3</strong></button>
+              </div>
+              <div class="activity-actions">
+                <button id="checkActivity" class="tiny-button" type="button">Check</button>
+                <button id="resetActivity" class="tiny-button" type="button">Reset</button>
+              </div>
+              <p id="activityFeedback">Use drag-and-drop or tap an electron, then tap a shell.</p>
+            </article>
+          </section>
+        </div>
+
+        <section class="coach-panel" id="coachPanel">
+          <div class="card-heading">
+            <h2>Ask ChemAI</h2>
+            <span id="coachMood">Ready</span>
+          </div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <form id="coachForm" class="coach-form">
+            <input id="coachInput" type="text" placeholder="Ask about this chapter, bonds, pH, shapes, or equations" />
+            <button type="submit">Send</button>
+          </form>
+        </section>
+
+        <div class="lesson-nav">
+          <button id="prevChapter" class="ghost-button" type="button">Previous</button>
+          <button id="nextChapter" class="ghost-button" type="button">Next Chapter</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
